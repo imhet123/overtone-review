@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  review-service:
+    build: .
+    container_name: review-service
+    ports:
+      - "8082:8000"
+    depends_on:
+      - mongo
+    networks:
+      - overtone
+
+  mongo:
+    image: mongo:6.0
+    container_name: review-mongo
+    ports:
+      - "27019:27017"
+    networks:
+      - overtone
+
+networks:
+  overtone:
+    driver: bridge
